@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="KoksMC — dołącz do społeczności Survival Minecraft.">
+  <title>KoksMC — Survival Minecraft</title>
+  <style>
+    :root {
+      --bg: #080808; --panel: #121212; --panel2: #191919;
+      --red: #ef2929; --red2: #ff5555; --text: #f5f5f5; --muted: #a4a4a4;
+      --line: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(8,8,8,.86); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { font-weight: 1000; font-size: 1.55rem; letter-spacing: -.06em; }
+    .logo span { color: var(--red); }
+    nav { display:flex; align-items:center; gap:26px; color:#d0d0d0; font-size:.93rem; }
+    nav a:hover { color:var(--red2); }
+    .nav-discord { border:1px solid rgba(239,41,41,.55); padding:9px 15px; border-radius:9px; }
+    .hero {
+      min-height: 620px; display:grid; place-items:center; text-align:center; position:relative; overflow:hidden;
+      background: radial-gradient(ellipse at 50% 35%, rgba(180,20,20,.25), transparent 55%),
+                  linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+      border-bottom:1px solid var(--line);
+    }
+    .hero:before, .hero:after {
+      content:""; position:absolute; width:380px; height:380px; border:1px solid rgba(239,41,41,.13);
+      transform:rotate(45deg); pointer-events:none;
+    }
+    .hero:before { left:-240px; top:100px; box-shadow:0 0 0 35px rgba(239,41,41,.025),0 0 0 70px rgba(239,41,41,.02); }
+    .hero:after { right:-240px; bottom:40px; box-shadow:0 0 0 35px rgba(239,41,41,.025),0 0 0 70px rgba(239,41,41,.02); }
+    .hero-content { position:relative; z-index:1; padding:90px 0; }
+    .eyebrow { color:var(--red2); text-transform:uppercase; letter-spacing:.2em; font-weight:800; font-size:.76rem; }
+    h1 { margin:12px 0 8px; font-size:clamp(3.8rem, 11vw, 7.8rem); line-height:.98; letter-spacing:-.08em; font-weight:1000; text-shadow:0 8px 55px rgba(239,41,41,.22); }
+    h1 span { color:var(--red); }
+    .subtitle { color:#c2c2c2; font-size:clamp(1rem,2vw,1.2rem); margin:22px auto 30px; max-width:620px; }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 20px; border-radius:10px; font-weight:800; border:1px solid transparent; cursor:pointer; transition:.2s; }
+    .btn-primary { background:var(--red); color:white; box-shadow:0 8px 28px rgba(239,41,41,.2); }
+    .btn-primary:hover { background:#ff4141; transform:translateY(-2px); }
+    .btn-secondary { background:#171717; border-color:var(--line); color:white; }
+    .btn-secondary:hover { border-color:rgba(239,41,41,.65); transform:translateY(-2px); }
+    .server-pill { display:inline-flex; align-items:center; gap:9px; margin-top:32px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(15,15,15,.8); color:#c9c9c9; font-size:.86rem; }
+    .dot { width:8px; height:8px; background:#42d879; border-radius:50%; box-shadow:0 0 12px #42d879; }
+    section { padding:88px 0; }
+    .section-head { text-align:center; margin-bottom:38px; }
+    .section-head h2 { font-size:clamp(2rem,5vw,3rem); margin:8px 0; letter-spacing:-.05em; }
+    .section-head p { color:var(--muted); margin:0 auto; max-width:600px; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .feature, .rank {
+      background:linear-gradient(145deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+      border-radius:16px; padding:24px;
+    }
+    .feature-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:rgba(239,41,41,.13); color:var(--red2); font-size:1.35rem; }
+    .feature h3 { margin:15px 0 5px; }
+    .feature p { color:var(--muted); margin:0; font-size:.94rem; }
+    #sklep { background:#0c0c0c; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .ranks { display:grid; grid-template-columns:repeat(5,1fr); gap:13px; align-items:stretch; }
+    .rank { text-align:center; padding:23px 15px; position:relative; overflow:hidden; }
+    .rank:before { content:""; position:absolute; top:0; left:15%; right:15%; height:2px; background:var(--red); opacity:.8; }
+    .rank-icon { font-size:2rem; }
+    .rank h3 { margin:8px 0 2px; font-size:1.15rem; }
+    .rank .price { color:var(--red2); font-weight:900; margin:9px 0 15px; }
+    .rank p { color:var(--muted); font-size:.88rem; min-height:48px; margin:0 0 15px; }
+    .rank .btn { width:100%; padding:10px 8px; font-size:.86rem; }
+    .note { color:#888; font-size:.85rem; text-align:center; margin:20px 0 0; }
+    .community {
+      text-align:center; border:1px solid rgba(239,41,41,.25); border-radius:20px; padding:48px 24px;
+      background:radial-gradient(ellipse at 50% 0%,rgba(239,41,41,.16),transparent 65%),#111;
+    }
+    .community h2 { font-size:clamp(2rem,5vw,3rem); margin:8px 0; letter-spacing:-.05em; }
+    .community p { color:var(--muted); max-width:560px; margin:0 auto 24px; }
+    footer { border-top:1px solid var(--line); padding:24px 0; color:#888; font-size:.88rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    .toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+      background:#202020; border:1px solid rgba(239,41,41,.5); color:white; padding:11px 17px; border-radius:10px;
+      transition:.25s; z-index:50; box-shadow:0 10px 35px #000; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+
+    #klucze { background:#080808; border-top:1px solid var(--line); }
+    .key-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .key-card, .bundle-card {
+      background:linear-gradient(145deg,#1b1b1b,#101010); border:1px solid var(--line);
+      border-radius:16px; padding:22px; text-align:center; position:relative; overflow:hidden;
+    }
+    .key-card:before, .bundle-card:before {
+      content:""; position:absolute; top:0; left:15%; right:15%; height:2px; background:var(--red);
+    }
+    .key-icon { font-size:2.2rem; }
+    .key-card h3, .bundle-card h3 { margin:8px 0 2px; }
+    .key-price { color:var(--red2); font-weight:900; font-size:1.2rem; margin:8px 0 14px; }
+    .key-card p, .bundle-card p { color:var(--muted); font-size:.9rem; min-height:44px; margin:0 0 14px; }
+    .key-card .btn, .bundle-card .btn { width:100%; }
+    .bundle-head { margin:58px 0 24px; text-align:center; }
+    .bundle-head h3 { font-size:1.7rem; margin:6px 0; }
+    .bundle-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    @media (max-width:900px) { .key-grid,.bundle-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:650px) { .key-grid,.bundle-grid { grid-template-columns:1fr; } }
+
+    @media (max-width:900px) { .ranks { grid-template-columns:repeat(2,1fr); } .rank:last-child { grid-column:span 2; } }
+    @media (max-width:650px) {
+      .nav { min-height:64px; flex-wrap:wrap; padding:12px 0; }
+      nav { order:3; width:100%; justify-content:space-between; gap:12px; font-size:.84rem; }
+      .nav-discord { padding:7px 10px; }
+      .hero { min-height:560px; }
+      section { padding:65px 0; }
+      .features { grid-template-columns:1fr; }
+      .ranks { grid-template-columns:1fr; }
+      .rank:last-child { grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#start">KOKS<span>MC</span></a>
+      <nav aria-label="Nawigacja">
+        <a href="#start">Start</a>
+        <a href="#tryb">Tryb gry</a>
+        <a href="#sklep">Rangi</a>
+        <a href="#klucze">Klucze</a>
+        <a href="#discord">Discord</a>
+      </nav>
+      <a class="nav-discord" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Discord ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Minecraft Survival</div>
+        <h1>KOKS<span>MC</span></h1>
+        <p class="subtitle">Wskakuj na serwer, rozwijaj swoją bazę i twórz własną historię. Twoja przygoda zaczyna się tutaj!</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="copyIP()">⚔ Kopiuj IP serwera</button>
+          <a class="btn btn-secondary" href="#sklep">Zobacz sklep ↓</a>
+        </div>
+        <div class="server-pill"><span class="dot"></span> Dołącz do KoksMC <span aria-hidden="true">•</span> <strong>koksmcsmp.aternos.me</strong></div>
+      </div>
+    </section>
+
+    <section id="tryb">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Poznaj KoksMC</div>
+          <h2>Wbijaj na <span style="color:var(--red)">Survival</span></h2>
+          <p>Przetrwaj, zbieraj zasoby i buduj swoją pozycję w świecie KoksMC.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">⛏</div><h3>Klasyczny Survival</h3><p>Rozpocznij od zera, zdobywaj surowce i rozwijaj swój ekwipunek.</p></article>
+          <article class="feature"><div class="feature-icon">🏰</div><h3>Buduj i rozwijaj</h3><p>Stwórz własne miejsce na mapie i rozwijaj je razem ze znajomymi.</p></article>
+          <article class="feature"><div class="feature-icon">🤝</div><h3>Społeczność</h3><p>Poznaj innych graczy, dołącz na Discord i bądź na bieżąco.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sklep">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Sklep serwerowy</div>
+          <h2>Wybierz swoją <span style="color:var(--red)">rangę</span></h2>
+          <p>Sprawdź dostępne rangi na KoksMC. Szczegóły zakupu i przywileje poznasz na naszym Discordzie.</p>
+        </div>
+        <div class="ranks">
+          <article class="rank"><div class="rank-icon">👑</div><h3>KOKS</h3><div class="price">Wkrótce</div><p>Najwyższa ranga serwera.</p><a class="btn btn-secondary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Zapytaj na Discordzie</a></article>
+          <article class="rank"><div class="rank-icon">💎</div><h3>MVIP</h3><div class="price">Wkrótce</div><p>Wyjątkowa ranga premium.</p><a class="btn btn-secondary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Zapytaj na Discordzie</a></article>
+          <article class="rank"><div class="rank-icon">⭐</div><h3>SPONSOR</h3><div class="price">Wkrótce</div><p>Wesprzyj rozwój serwera.</p><a class="btn btn-secondary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Zapytaj na Discordzie</a></article>
+          <article class="rank"><div class="rank-icon">🔥</div><h3>SVIP</h3><div class="price">Wkrótce</div><p>Ranga dla aktywnych graczy.</p><a class="btn btn-secondary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Zapytaj na Discordzie</a></article>
+          <article class="rank"><div class="rank-icon">⚡</div><h3>VIP</h3><div class="price">Wkrótce</div><p>Wejdź poziom wyżej na Survivalu.</p><a class="btn btn-secondary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Zapytaj na Discordzie</a></article>
+        </div>
+        <p class="note">Ceny i dokładne przywileje rang zostaną dodane po ich ustaleniu.</p>
+      </div>
+    </section>
+
+
+    <section id="klucze">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Sklep serwerowy</div>
+          <h2>Klucze <span style="color:var(--red)">do kupienia</span></h2>
+          <p>Wybierz klucz i sprawdź, co uda Ci się z niego zdobyć!</p>
+        </div>
+        <div class="key-grid">
+          <article class="key-card"><div class="key-icon">🔑</div><h3>Klucz KOKS</h3><div class="key-price">5,00 zł</div><p>1 klucz KOKS.</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup teraz</a></article>
+          <article class="key-card"><div class="key-icon">🗝️</div><h3>Klucz Anarchiczny</h3><div class="key-price">3,00 zł</div><p>1 klucz Anarchiczny.</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup teraz</a></article>
+          <article class="key-card"><div class="key-icon">💜</div><h3>Klucz Epicki</h3><div class="key-price">2,50 zł</div><p>1 klucz Epicki.</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup teraz</a></article>
+          <article class="key-card"><div class="key-icon">🧰</div><h3>Klucz Rzadki</h3><div class="key-price">1,50 zł</div><p>1 klucz Rzadki.</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup teraz</a></article>
+        </div>
+
+        <div class="bundle-head">
+          <div class="eyebrow">Więcej kluczy, lepszy zestaw</div>
+          <h3>Pakiety kluczy <span style="color:var(--red)">do 10 zł</span></h3>
+          <p style="color:var(--muted);margin:0">Gotowe zestawy w atrakcyjnych cenach.</p>
+        </div>
+        <div class="bundle-grid">
+          <article class="bundle-card"><div class="key-icon">🎁</div><h3>Pakiet Startowy</h3><div class="key-price">5,50 zł</div><p>2× Rzadki + 1× Epicki</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup pakiet</a></article>
+          <article class="bundle-card"><div class="key-icon">⚔️</div><h3>Pakiet Wojownika</h3><div class="key-price">9,00 zł</div><p>1× Anarchiczny + 2× Epicki + 1× Rzadki</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup pakiet</a></article>
+          <article class="bundle-card"><div class="key-icon">💎</div><h3>Pakiet Premium</h3><div class="key-price">9,00 zł</div><p>1× KOKS + 1× Epicki + 1× Rzadki</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup pakiet</a></article>
+          <article class="bundle-card"><div class="key-icon">👑</div><h3>Pakiet Mega</h3><div class="key-price">10,00 zł</div><p>2× Klucz KOKS</p><a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Kup pakiet</a></article>
+        </div>
+        <p class="note">Przyciski zakupu prowadzą na Discord KoksMC. Płatności online można podłączyć po dodaniu linku do sklepu.</p>
+      </div>
+    </section>
+
+    <section id="discord">
+      <div class="wrap">
+        <div class="community">
+          <div class="eyebrow">Bądź częścią ekipy</div>
+          <h2>Dołącz do <span style="color:var(--red)">Discorda</span></h2>
+          <p>Masz pytania, chcesz poznać społeczność albo dowiedzieć się więcej o rangach? Wpadnij na nasz serwer Discord.</p>
+          <a class="btn btn-primary" href="https://discord.gg/cFrfz5VUdm" target="_blank" rel="noopener">Dołącz na Discord ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span><strong style="color:#eee">KOKS<span style="color:var(--red)">MC</span></strong> © <span id="year"></span></span>
+      <span>Serwer Minecraft Survival • koksmcsmp.aternos.me</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">IP skopiowane!</div>
+  <script>
+    const SERVER_IP = "koksmcsmp.aternos.me";
+    document.getElementById("year").textContent = new Date().getFullYear();
+    async function copyIP() {
+      try {
+        await navigator.clipboard.writeText(SERVER_IP);
+        showToast("IP skopiowane: " + SERVER_IP);
+      } catch (e) {
+        const input = document.createElement("textarea");
+        input.value = SERVER_IP;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+        showToast("IP skopiowane: " + SERVER_IP);
+      }
+    }
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>
